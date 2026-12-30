@@ -168,6 +168,38 @@
     });
   }
 
+  // 네이버 지도. 불러오지 못하거나 인증에 실패하면 원래 있던 OSM 지도가 그대로 보인다
+  var frame = document.querySelector('.map-frame[data-naver-key]');
+  if (frame) {
+    var osm = frame.querySelector('iframe');
+    var credit = document.querySelector('.map-credit');
+    var holder = null;
+    var useOsm = function () {
+      if (holder) { holder.remove(); holder = null; }
+      if (osm) osm.hidden = false;
+      if (credit) credit.hidden = false;
+    };
+    window.navermap_authFailure = useOsm;
+    var tag = document.createElement('script');
+    tag.src = 'https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=' + frame.dataset.naverKey +
+      (lang === 'en' ? '&language=en' : '');
+    tag.async = true;
+    tag.onload = function () {
+      try {
+        var spot = new naver.maps.LatLng(+frame.dataset.lat, +frame.dataset.lng);
+        holder = document.createElement('div');
+        holder.className = 'nmap';
+        frame.appendChild(holder);
+        var map = new naver.maps.Map(holder, { center: spot, zoom: 16, zoomControl: true,
+          zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT, style: naver.maps.ZoomControlStyle.SMALL } });
+        new naver.maps.Marker({ map: map, position: spot });
+        if (osm) osm.hidden = true;
+        if (credit) credit.hidden = true;
+      } catch (e) { useOsm(); }
+    };
+    document.head.appendChild(tag);
+  }
+
   // 꽃잎
   var petals = document.querySelector('.petals');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

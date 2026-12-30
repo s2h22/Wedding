@@ -164,6 +164,9 @@ main {
 /* 지도 아래쪽의 안내 줄(Report a problem 등)은 잘라내고, 출처는 .map-credit으로 따로 적는다 */
 .map-frame { height: 17rem; overflow: hidden; }
 .map iframe { display: block; width: 100%; height: calc(100% + 2.8rem); border: 0; filter: saturate(0.8); }
+.map-frame { position: relative; }
+.nmap { position: absolute; inset: 0; }
+.map iframe[hidden], .map-credit[hidden] { display: none; }
 .map-credit { padding: 0.3rem 0.6rem 0; font-size: 0.66rem; color: var(--faint); text-align: right; }
 .map-credit a { color: inherit; }
 .loc-info { padding: 2.2rem 1.6rem 0; }
