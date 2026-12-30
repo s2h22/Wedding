@@ -17,12 +17,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang&family=Gowun+Dodum&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=3">
+<link rel="stylesheet" href="assets/site.css?v=4">
 <script>document.documentElement.className = 'js';</script>
 </head>
 <body>
 
 <div class="petals" aria-hidden="true"></div>
+
+<button class="lang-btn" type="button" hidden>English</button>
 
 <main>
 
@@ -39,6 +41,7 @@
         <span class="heart" aria-label="그리고">♥</span>
         <span class="who"><small>신부</small>셰릴 린지 존스</span>
       </h1>
+      <p class="cover-en">Sehee Jung &amp; Sheryl Lindsay Jones</p>
       <p class="cover-where">유성컨벤션웨딩홀 그랜드홀</p>
     </div>
   </header>
@@ -49,20 +52,26 @@
       <svg class="sprig" viewBox="0 0 80 28" aria-hidden="true"><use href="#sprig"/></svg>
       <h2 class="ko-title">저희 결혼합니다</h2>
       <p class="greeting">
-        서로 다른 곳에서 자라<br>
-        서로 다른 말을 쓰던 두 사람이<br>
-        이제 같은 길을 함께 걸으려 합니다.
+        태평양을 사이에 두고<br>
+        서로 다른 말을 쓰며 자란 두 사람이<br>
+        사랑이라는 같은 말을 배웠습니다.
       </p>
       <p class="greeting">
-        저희 두 사람이 사랑으로<br>
-        한 가정을 이루는 날,<br>
-        귀한 걸음으로 오셔서 축복해 주시면<br>
+        이제 부부라는 이름으로<br>
+        같은 길을 함께 걸으려 합니다.<br>
+        귀한 걸음으로 오셔서<br>
+        저희의 첫걸음을 축복해 주시면<br>
         더없는 기쁨으로 간직하겠습니다.
+      </p>
+      <p class="greeting-en" lang="en">
+        Raised an ocean apart and speaking different languages,<br>
+        we learned the same word: love.<br>
+        Please join us as we begin our life together.
       </p>
       <div class="hosts">
         <span class="hosts-label">혼 주</span>
         <p><b>정상규 · 이복순</b> <span class="nb"><i>의 아들</i> <b>세희</b></span></p>
-        <p><b>제리 프랭클린 존스 쥬니어 · 코니 케이 존스</b> <span class="nb"><i>의 딸</i> <b>린지</b></span></p>
+        <p><b>제리 프랭클린 존스 쥬니어 · 코니 케이 존스</b> <span class="nb"><i>의 딸</i> <b>린지</b></span><span class="en" lang="en">(Jerry Franklin Jones Jr. · Connie Kay Jones)</span></p>
       </div>
     </div>
     <figure class="invite-photo reveal">
@@ -115,23 +124,30 @@
       <div class="map reveal">
         <iframe title="유성컨벤션웨딩홀 지도" loading="lazy"
           src="https://www.openstreetmap.org/export/embed.html?bbox=127.3462%2C36.3539%2C127.3569%2C36.3594&amp;layer=mapnik&amp;marker=36.3566194%2C127.3515425"></iframe>
+        <a class="map-open" href="https://map.naver.com/p/entry/place/19882195" target="_blank" rel="noopener"><b>N</b> 네이버 지도에서 크게 보기 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="loc-info reveal">
         <h2 class="venue">유성컨벤션웨딩홀</h2>
         <p class="hall">그랜드홀</p>
         <p class="addr">대전광역시 유성구 온천북로 77</p>
         <button class="copy link-btn" type="button" data-copy="대전광역시 유성구 온천북로 77">주소 복사</button>
+        <p class="tel">TEL. 042-825-7070</p>
+        <a class="btn call" href="tel:0428257070"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>웨딩홀 전화하기</a>
         <div class="nav-row">
           <span class="nav-label">NAVIGATION</span>
-          <a class="btn" href="https://map.naver.com/p/search/%EC%9C%A0%EC%84%B1%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80" target="_blank" rel="noopener">네이버 지도</a>
+          <a class="btn" href="https://map.naver.com/p/entry/place/19882195" target="_blank" rel="noopener">네이버 지도</a>
           <a class="btn" href="https://map.kakao.com/link/map/%EC%9C%A0%EC%84%B1%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80,36.3566194,127.3515425" target="_blank" rel="noopener">카카오맵</a>
           <a class="btn only-phone" href="tmap://route?goalname=%EC%9C%A0%EC%84%B1%EC%BB%A8%EB%B2%A4%EC%85%98%EC%9B%A8%EB%94%A9%ED%99%80&amp;goalx=127.3515425&amp;goaly=36.3566194">티맵</a>
         </div>
         <dl class="ways">
+          <dt>지하철로 오실 때</dt>
+          <dd>대전 1호선 갑천역 3번 출구에서 약 480m</dd>
           <dt>버스로 오실 때</dt>
           <dd>홈플러스유성점 정류장에서 내려 걸어서 3~5분</dd>
           <dt>자가용으로 오실 때</dt>
           <dd>내비게이션에 「유성컨벤션웨딩홀」 또는 「온천북로 77」</dd>
+          <dt>주차</dt>
+          <dd>예식장 주차장 무료</dd>
         </dl>
       </div>
     </div>
@@ -163,14 +179,14 @@
             </p>
           </div>
           <div class="side">
-            <p class="main-person"><small>♥ 신부</small> 셰릴 린지 존스</p>
+            <p class="main-person"><small>♥ 신부</small> 셰릴 린지 존스<span class="en" lang="en">(Sheryl Lindsay Jones)</span></p>
             <p class="icons">
               <a href="tel:01065377494" aria-label="신부에게 전화"><svg viewBox="0 0 24 24"><use href="#i-tel"/></svg></a>
               <a href="sms:01065377494" aria-label="신부에게 문자"><svg viewBox="0 0 24 24"><use href="#i-sms"/></svg></a>
             </p>
             <span class="pill">신부측 혼주</span>
-            <p class="parent">제리 프랭클린 존스 쥬니어 <small>아버님</small></p>
-            <p class="parent">코니 케이 존스 <small>어머님</small></p>
+            <p class="parent">제리 프랭클린 존스 쥬니어 <small>아버님</small><span class="en" lang="en">(Jerry Franklin Jones Jr.)</span></p>
+            <p class="parent">코니 케이 존스 <small>어머님</small><span class="en" lang="en">(Connie Kay Jones)</span></p>
           </div>
         </div>
       </div>
@@ -195,6 +211,15 @@
             </li>
           </ul>
         </details>
+        <details open>
+          <summary>신부측 계좌번호</summary>
+          <ul>
+            <li>
+              <span><small>예금주 셰릴 린지 존스 (신부)</small>하나은행 654-910447-97207</span>
+              <button class="copy" type="button" data-copy="하나은행 654-910447-97207">복사</button>
+            </li>
+          </ul>
+        </details>
       </div>
 
     </div>
@@ -210,7 +235,7 @@
   </section>
 
   <footer class="foot">
-    <p class="foot-names">정세희 <span class="heart">♥</span> 셰릴 린지 존스</p>
+    <p class="foot-names">정세희 <span class="heart">♥</span> 셰릴 린지 존스<span class="en" lang="en">Sehee Jung &amp; Sheryl Lindsay Jones</span></p>
     <p class="share">
       <button class="btn ghost" type="button" id="share">청첩장 공유하기</button>
       <button class="btn ghost copy" type="button" data-copy="https://s2h22.github.io/Wedding/">링크 복사</button>
@@ -245,6 +270,6 @@
   </symbol>
 </svg>
 
-<script src="assets/site.js?v=1" defer></script>
+<script src="assets/site.js?v=2" defer></script>
 </body>
 </html>

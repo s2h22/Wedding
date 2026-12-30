@@ -206,6 +206,44 @@ main {
 .ways dt { margin-top: 1rem; font-weight: 700; font-size: 0.9rem; }
 .ways dd { color: #5d5853; }
 
+/* 영문 표기 */
+.en { display: block; font-family: "Gowun Dodum", sans-serif; font-size: 0.76rem; line-height: 1.5; color: var(--soft); letter-spacing: 0.02em; }
+.cover-en { margin-top: 0.55rem; font-size: 0.8rem; color: var(--soft); letter-spacing: 0.06em; }
+.greeting-en { margin-top: 1.9rem; font-size: 0.84rem; line-height: 1.9; color: var(--soft); font-style: italic; }
+.hosts .en { margin-top: 0.1rem; }
+.parent .en, .main-person .en { margin-top: 0.15rem; font-size: 0.7rem; }
+.foot-names .en { margin-top: 0.3rem; }
+
+/* 예식장 전화, 네이버 지도 */
+.tel { margin-top: 0.9rem; font-size: 0.95rem; letter-spacing: 0.04em; }
+.btn.call { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.7rem; padding-left: 0.9rem; }
+.btn.call svg { width: 1.15rem; height: 1.15rem; }
+.map { position: relative; }
+.map-open {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  background: #f8f4f0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+.map-open b {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 0.2rem;
+  background: #03c75a;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1;
+}
+.map-open:hover { background: #f1eae4; }
+
 /* 연락처, 계좌 */
 .contact-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 2rem; }
 .side { display: flex; flex-direction: column; align-items: center; }
@@ -283,6 +321,30 @@ main {
 .path a { color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 0.15rem; }
 .path a:hover { color: var(--ink); border-color: var(--faint); }
 .made { margin-top: 0.9rem; font-size: 0.72rem; color: var(--faint); }
+
+/* 언어 바꾸기 버튼 */
+.lang-btn {
+  position: fixed;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 20;
+  padding: 0.28rem 0.85rem;
+  border: 1px solid rgba(75, 72, 69, 0.25);
+  border-radius: 2rem;
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--btn);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.lang-btn:hover { background: var(--btn); color: #fff; }
+.lang-btn[hidden] { display: none; }
+.account details + details { margin-top: 0.7rem; }
+html[lang="en"] .greeting { line-height: 1.95; }
+html[lang="en"] .couple { font-size: 1.22rem; }
+html[lang="en"] .hosts p { line-height: 1.6; }
+html[lang="en"] .hosts i { margin: 0 0.15rem; }
 
 /* 알림 */
 .toast {
@@ -433,7 +495,14 @@ main {
     max-width: 68rem;
     margin: 3rem auto 0;
   }
-  .map iframe { height: 100%; min-height: 27rem; }
+  .map { display: flex; flex-direction: column; }
+  .map iframe { flex: 1; height: auto; min-height: 27rem; }
+  .map-open { border: 1px solid var(--line); border-top: 0; }
+  .cover-en { font-size: 0.95rem; margin-top: 0.8rem; }
+  .lang-btn { top: 1.2rem; right: 1.4rem; font-size: 0.86rem; padding: 0.32rem 1rem; }
+  html[lang="en"] .couple { font-size: clamp(1.5rem, 2.1vw, 2rem); }
+  .greeting-en { font-size: 0.92rem; }
+  .en { font-size: 0.82rem; }
   .loc-info { padding: 0; text-align: left; align-self: center; }
   .venue { font-size: 1.7rem; }
   .hall { font-size: 1.15rem; }

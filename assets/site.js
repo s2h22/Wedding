@@ -1,12 +1,99 @@
 (function () {
   'use strict';
 
+  var SITE = 'https://s2h22.github.io/Wedding/';
+  var TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>';
+
+  // 영어 문구: [선택자, 영어 내용, (같은 선택자 중 몇 번째)]
+  var EN = [
+    ['.cover-when time', 'Saturday, April 10, 2027'],
+    ['.couple .who:first-child', '<small>Groom</small>Sehee Jung'],
+    ['.couple .who:last-child', '<small>Bride</small>Sheryl Lindsay Jones'],
+    ['.cover-en', '정세희 · 셰릴 린지 존스'],
+    ['.cover-where', 'Yuseong Convention Wedding Hall, Grand Hall'],
+    ['.invite .ko-title', 'We are getting married'],
+    ['.greeting', 'Raised an ocean apart<br>and speaking different languages,<br>we learned the same word: love.', 0],
+    ['.greeting', 'Now we will walk the same road<br>as husband and wife.<br>We would be honored to have you with us<br>as we take our first step together.', 1],
+    ['.greeting-en', ''],
+    ['.hosts-label', 'Parents'],
+    ['.hosts p', '<b>Sehee</b> <i>son of</i> <b>Sang-gyu Jung · Bok-sun Lee</b>', 0],
+    ['.hosts p', '<b>Lindsay</b> <i>daughter of</i> <b>Jerry Franklin Jones Jr. · Connie Kay Jones</b>', 1],
+    ['.date-sub', 'Saturday, April 10, 2027'],
+    ['.map-open', '<b>N</b> Open in Naver Map <span aria-hidden="true">↗</span>'],
+    ['.venue', 'Yuseong Convention Wedding Hall'],
+    ['.hall', 'Grand Hall'],
+    ['.addr', '77 Oncheonbuk-ro, Yuseong-gu, Daejeon<span class="en">대전광역시 유성구 온천북로 77</span>'],
+    ['.link-btn', 'Copy address'],
+    ['.btn.call', TEL + 'Call the venue'],
+    ['.nav-row .btn', 'Naver Map', 0],
+    ['.nav-row .btn', 'KakaoMap', 1],
+    ['.nav-row .btn', 'TMAP', 2],
+    ['.ways dt', 'By subway', 0],
+    ['.ways dd', 'Daejeon Line 1, Gapcheon Station, Exit 3, about 480 m', 0],
+    ['.ways dt', 'By bus', 1],
+    ['.ways dd', 'Homeplus Yuseong stop, then 3 to 5 minutes on foot', 1],
+    ['.ways dt', 'By car', 2],
+    ['.ways dd', 'Search 「유성컨벤션웨딩홀」 or 「온천북로 77」 in your navigation app', 2],
+    ['.ways dt', 'Parking', 3],
+    ['.ways dd', 'Free parking at the venue', 3],
+    ['.main-person', '<small>♥ Groom</small> Sehee Jung', 0],
+    ['.main-person', '<small>♥ Bride</small> Sheryl Lindsay Jones', 1],
+    ['.pill', 'Groom\u2019s parents', 0],
+    ['.pill', 'Bride\u2019s parents', 1],
+    ['.parent', 'Sang-gyu Jung <small>Father</small>', 0],
+    ['.parent', 'Bok-sun Lee <small>Mother</small>', 1],
+    ['.parent', 'Jerry Franklin Jones Jr. <small>Father</small>', 2],
+    ['.parent', 'Connie Kay Jones <small>Mother</small>', 3],
+    ['.account .ko-title', 'Gift accounts'],
+    ['.account summary', 'Groom\u2019s side', 0],
+    ['.account summary', 'Bride\u2019s side', 1],
+    ['.account li > span', '<small>Sang-gyu Jung (father)</small>NongHyup Bank 356-0441-8913-03', 0],
+    ['.account li > span', '<small>Bok-sun Lee (mother)</small>NongHyup Bank 352-6437-5813-53', 1],
+    ['.account li > span', '<small>Sehee Jung (groom)</small>NongHyup Bank 352-2354-8447-83', 2],
+    ['.account li .copy', 'Copy', 0],
+    ['.account li .copy', 'Copy', 1],
+    ['.account li > span', '<small>Sheryl Lindsay Jones (bride)</small>Hana Bank 654-910447-97207', 3],
+    ['.account li .copy', 'Copy', 2],
+    ['.account li .copy', 'Copy', 3],
+    ['.thanks-text p:last-child', 'Thank you for celebrating with us.'],
+    ['.foot-names', 'Sehee Jung <span class="heart">♥</span> Sheryl Lindsay Jones<span class="en">정세희 · 셰릴 린지 존스</span>'],
+    ['#share', 'Share this invitation'],
+    ['.share .copy', 'Copy link'],
+    ['.path a', 'Always learning: the road Sehee has walked <span aria-hidden="true">→</span>'],
+    ['.made', 'Made by the groom, Sehee Jung, with AI.']
+  ];
+  var TEXT = {
+    ko: {
+      title: '정세희 ♥ 린지 결혼합니다',
+      dow: ['일', '월', '화', '수', '목', '금', '토'],
+      share: '2027년 4월 10일 토요일, 유성컨벤션웨딩홀 그랜드홀',
+      copied: '복사했습니다', failed: '복사하지 못했습니다', link: '링크를 복사했습니다',
+      button: 'English'
+    },
+    en: {
+      title: 'Sehee ♥ Lindsay are getting married',
+      dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
+      share: 'Saturday, April 10, 2027, Yuseong Convention Wedding Hall, Daejeon',
+      copied: 'Copied', failed: 'Could not copy', link: 'Link copied',
+      button: '한국어'
+    }
+  };
+
+  var lang = 'ko';
+  var originals = [];
+
+  function pick(sel, idx) {
+    var all = document.querySelectorAll(sel);
+    return all[idx || 0];
+  }
+
   // 달력
-  var cal = document.querySelector('.calendar');
-  if (cal) {
+  function drawCalendar() {
+    var cal = document.querySelector('.calendar');
+    if (!cal) return;
     var y = +cal.dataset.year, m = +cal.dataset.month, d = +cal.dataset.day;
     var html = '';
-    ['일', '월', '화', '수', '목', '금', '토'].forEach(function (w, i) {
+    TEXT[lang].dow.forEach(function (w, i) {
       html += '<span class="dow' + (i === 0 ? ' sun' : '') + '">' + w + '</span>';
     });
     var first = new Date(y, m - 1, 1).getDay();
@@ -22,17 +109,62 @@
   }
 
   // 남은 날
-  var dday = document.querySelector('.dday');
-  if (dday) {
+  function drawDday() {
+    var dday = document.querySelector('.dday');
+    if (!dday) return;
     var p = dday.dataset.date.split('-');
     var target = new Date(+p[0], +p[1] - 1, +p[2]);
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var diff = Math.round((target - today) / 86400000);
-    var out = dday.querySelector('.dday-n');
-    if (diff > 0) out.textContent = diff + '일 남았습니다';
-    else if (diff === 0) out.textContent = '오늘입니다';
-    else { dday.textContent = '함께해 주셔서 감사합니다'; }
+    var heart = ' <span class="heart">♥</span> ';
+    var html;
+    if (lang === 'en') {
+      if (diff > 1) html = '<b>' + diff + ' days</b> until Sehee' + heart + 'Lindsay\u2019s wedding';
+      else if (diff === 1) html = '<b>1 day</b> until Sehee' + heart + 'Lindsay\u2019s wedding';
+      else if (diff === 0) html = 'Sehee' + heart + 'Lindsay\u2019s wedding is <b>today</b>';
+      else html = 'Thank you for being with us';
+    } else {
+      if (diff > 0) html = '세희' + heart + '린지의 결혼식이 <b>' + diff + '일 남았습니다</b>';
+      else if (diff === 0) html = '세희' + heart + '린지의 결혼식이 <b>오늘입니다</b>';
+      else html = '함께해 주셔서 감사합니다';
+    }
+    dday.innerHTML = html;
+  }
+
+  // 언어 바꾸기
+  var langBtn = document.querySelector('.lang-btn');
+  function setLang(next, remember) {
+    if (next !== 'en') next = 'ko';
+    if (next === 'en' && !originals.length) {
+      EN.forEach(function (row) {
+        var el = pick(row[0], row[2]);
+        originals.push(el ? el.innerHTML : null);
+      });
+    }
+    if (next !== lang) {
+      EN.forEach(function (row, i) {
+        var el = pick(row[0], row[2]);
+        if (el && originals[i] !== null) el.innerHTML = next === 'en' ? row[1] : originals[i];
+      });
+    }
+    lang = next;
+    document.documentElement.lang = lang;
+    document.title = TEXT[lang].title;
+    if (langBtn) langBtn.textContent = TEXT[lang].button;
+    var linkCopy = document.querySelector('.share .copy');
+    if (linkCopy) linkCopy.dataset.copy = SITE + (lang === 'en' ? '?lang=en' : '');
+    drawCalendar();
+    drawDday();
+    if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+  }
+  var wanted = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+  if (!wanted) { try { wanted = localStorage.getItem('lang'); } catch (e) {} }
+  if (!wanted) wanted = /^ko/i.test(navigator.language || 'ko') ? 'ko' : 'en';
+  setLang(wanted, false);
+  if (langBtn) {
+    langBtn.hidden = false;
+    langBtn.addEventListener('click', function () { setLang(lang === 'en' ? 'ko' : 'en', true); });
   }
 
   // 꽃잎
@@ -89,22 +221,22 @@
       document.body.removeChild(ta);
     });
   }
-  document.querySelectorAll('.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      copyText(btn.dataset.copy).then(
-        function () { say('복사했습니다'); },
-        function () { say('복사하지 못했습니다'); }
-      );
-    });
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.copy') : null;
+    if (!btn) return;
+    copyText(btn.dataset.copy).then(
+      function () { say(TEXT[lang].copied); },
+      function () { say(TEXT[lang].failed); }
+    );
   });
 
   // 공유
   var share = document.getElementById('share');
   if (share) {
     share.addEventListener('click', function () {
-      var data = { title: document.title, text: '2027년 4월 10일 토요일, 유성컨벤션웨딩홀 그랜드홀', url: 'https://s2h22.github.io/Wedding/' };
+      var data = { title: TEXT[lang].title, text: TEXT[lang].share, url: SITE + (lang === 'en' ? '?lang=en' : '') };
       if (navigator.share) navigator.share(data).catch(function () {});
-      else copyText(data.url).then(function () { say('링크를 복사했습니다'); });
+      else copyText(data.url).then(function () { say(TEXT[lang].link); });
     });
   }
 
