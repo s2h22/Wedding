@@ -68,6 +68,16 @@ main {
 /* 커버 */
 .cover { text-align: center; padding-bottom: 3.4rem; }
 .cover-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 78%; }
+.cover-photo { position: relative; }
+.cover-photo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24%;
+  background: linear-gradient(rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.82) 70%, #fff);
+}
 .cover-text { position: relative; padding: 0 1.2rem; }
 .cover-text .script {
   font-size: 4.6rem;
@@ -260,8 +270,8 @@ main {
 
 /* 맺음 */
 .thanks { position: relative; display: grid; place-items: center; height: 13rem; overflow: hidden; }
-.thanks img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-.thanks::after { content: ""; position: absolute; inset: 0; background: rgba(70, 60, 55, 0.42); }
+.thanks img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.thanks::after { content: ""; position: absolute; inset: 0; background: rgba(70, 60, 55, 0.4); }
 .thanks-text { position: relative; z-index: 1; color: #fff; text-align: center; font-size: 0.95rem; }
 .thanks .script { font-size: 3.4rem; color: #fff; margin-bottom: 0.5rem; }
 
@@ -378,7 +388,8 @@ main {
     min-height: min(100vh, 62rem);
     padding-bottom: 0;
   }
-  .cover-photo { position: relative; min-height: 38rem; }
+  .cover-photo { min-height: 38rem; }
+  .cover-photo::after { display: none; }
   .cover-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-position: 50% 72%; }
   .cover-text { display: flex; flex-direction: column; justify-content: center; padding: 3rem; background: var(--blush); }
   .cover-text .script { font-size: clamp(6rem, 9vw, 9.5rem); margin-top: 0; text-shadow: none; }
