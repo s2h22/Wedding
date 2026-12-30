@@ -2,7 +2,6 @@
   'use strict';
 
   var SITE = 'https://s2h22.github.io/Wedding/';
-  var TEL = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tel"/></svg>';
 
   // 영어 문구: [선택자, 영어 내용, (같은 선택자 중 몇 번째)]
   var EN = [
@@ -24,7 +23,6 @@
     ['.hall', 'Grand Hall'],
     ['.addr', '77 Oncheonbuk-ro, Yuseong-gu, Daejeon<span class="en">대전광역시 유성구 온천북로 77</span>'],
     ['.link-btn', 'Copy address'],
-    ['.btn.call', TEL + 'Call the venue'],
     ['.nav-row .btn', 'Naver Map', 0],
     ['.nav-row .btn', 'KakaoMap', 1],
     ['.nav-row .btn', 'TMAP', 2],
@@ -153,15 +151,17 @@
     document.title = TEXT[lang].title;
     if (langBtn) langBtn.textContent = TEXT[lang].button;
     var linkCopy = document.querySelector('.share .copy');
-    if (linkCopy) linkCopy.dataset.copy = SITE + (lang === 'en' ? '?lang=en' : '');
+    if (linkCopy) linkCopy.dataset.copy = SITE + (lang === 'en' ? 'en/' : '');
     drawCalendar();
     drawDday();
     if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
   }
   var wanted = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
+  if (!wanted) wanted = document.documentElement.getAttribute('data-default-lang');
   if (!wanted) { try { wanted = localStorage.getItem('lang'); } catch (e) {} }
   if (!wanted) wanted = /^ko/i.test(navigator.language || 'ko') ? 'ko' : 'en';
   setLang(wanted, false);
+  document.documentElement.classList.add('ready');
   if (langBtn) {
     langBtn.hidden = false;
     langBtn.addEventListener('click', function () { setLang(lang === 'en' ? 'ko' : 'en', true); });
@@ -234,7 +234,7 @@
   var share = document.getElementById('share');
   if (share) {
     share.addEventListener('click', function () {
-      var data = { title: TEXT[lang].title, text: TEXT[lang].share, url: SITE + (lang === 'en' ? '?lang=en' : '') };
+      var data = { title: TEXT[lang].title, text: TEXT[lang].share, url: SITE + (lang === 'en' ? 'en/' : '') };
       if (navigator.share) navigator.share(data).catch(function () {});
       else copyText(data.url).then(function () { say(TEXT[lang].link); });
     });
