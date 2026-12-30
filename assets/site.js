@@ -132,7 +132,7 @@
 
   // 언어 바꾸기
   var langBtn = document.querySelector('.lang-btn');
-  function setLang(next, remember) {
+  function setLang(next) {
     if (next !== 'en') next = 'ko';
     if (next === 'en' && !originals.length) {
       EN.forEach(function (row) {
@@ -154,17 +154,18 @@
     if (linkCopy) linkCopy.dataset.copy = SITE + (lang === 'en' ? 'en/' : '');
     drawCalendar();
     drawDday();
-    if (remember) { try { localStorage.setItem('lang', lang); } catch (e) {} }
   }
-  var wanted = (location.search.match(/[?&]lang=(en|ko)/) || [])[1];
-  if (!wanted) wanted = document.documentElement.getAttribute('data-default-lang');
-  if (!wanted) { try { wanted = localStorage.getItem('lang'); } catch (e) {} }
-  if (!wanted) wanted = /^ko/i.test(navigator.language || 'ko') ? 'ko' : 'en';
-  setLang(wanted, false);
+  // 한국어 주소(/Wedding/)와 영어 주소(/Wedding/en/)는 따로 있고, 버튼은 서로를 오간다
+  var enPage = document.documentElement.getAttribute('data-default-lang') === 'en';
+  var wanted = (location.search.match(/[?&]lang=(en|ko)/) || [])[1] || (enPage ? 'en' : 'ko');
+  setLang(wanted);
   document.documentElement.classList.add('ready');
   if (langBtn) {
     langBtn.hidden = false;
-    langBtn.addEventListener('click', function () { setLang(lang === 'en' ? 'ko' : 'en', true); });
+    langBtn.addEventListener('click', function () {
+      if (lang === 'en') location.href = enPage ? '../' : location.pathname;
+      else location.href = enPage ? location.pathname : 'en/';
+    });
   }
 
   // 꽃잎
