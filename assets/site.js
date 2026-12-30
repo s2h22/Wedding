@@ -189,8 +189,10 @@
         var spot = new naver.maps.LatLng(+frame.dataset.lat, +frame.dataset.lng);
         holder = document.createElement('div');
         holder.className = 'nmap';
+        var inner = document.createElement('div');  // 네이버가 이 칸의 position을 바꾸므로 한 겹 더 둔다
+        holder.appendChild(inner);
         frame.appendChild(holder);
-        var map = new naver.maps.Map(holder, { center: spot, zoom: 16, zoomControl: true,
+        var map = new naver.maps.Map(inner, { center: spot, zoom: 16, zoomControl: true,
           zoomControlOptions: { position: naver.maps.Position.TOP_RIGHT, style: naver.maps.ZoomControlStyle.SMALL } });
         new naver.maps.Marker({ map: map, position: spot });
         if (osm) osm.hidden = true;

@@ -166,6 +166,7 @@ main {
 .map iframe { display: block; width: 100%; height: calc(100% + 2.8rem); border: 0; filter: saturate(0.8); }
 .map-frame { position: relative; }
 .nmap { position: absolute; inset: 0; }
+.nmap > div { width: 100%; height: 100%; }
 .map iframe[hidden], .map-credit[hidden] { display: none; }
 .map-credit { padding: 0.3rem 0.6rem 0; font-size: 0.66rem; color: var(--faint); text-align: right; }
 .map-credit a { color: inherit; }
