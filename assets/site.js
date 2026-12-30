@@ -14,6 +14,8 @@
     ['.greeting', 'Raised an ocean apart<br>and speaking different languages,<br>we learned the same word: love.', 0],
     ['.greeting', 'Now we will walk the same road<br>as husband and wife.<br>We would be honored to have you with us<br>as we take our first step together.', 1],
     ['.greeting-en', ''],
+    ['.verse p', 'In their hearts humans plan their course,<br>but the LORD establishes their steps.'],
+    ['.verse cite', 'Proverbs 16:9'],
     ['.hosts-label', 'Parents'],
     ['.hosts p', '<b>Sehee</b> <i>son of</i> <b>Sangkyu Jung · Boksoon Lee</b>', 0],
     ['.hosts p', '<b>Lindsay</b> <i>daughter of</i> <b>Jerry Franklin Jones Jr. · Connie Kay Jones</b>', 1],

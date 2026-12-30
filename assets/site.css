@@ -217,6 +217,9 @@ main {
 /* 영문 표기 */
 .en { display: block; font-family: "Gowun Dodum", sans-serif; font-size: 0.76rem; line-height: 1.5; color: var(--soft); letter-spacing: 0.02em; }
 .cover-en { margin-top: 0.55rem; font-size: 0.8rem; color: var(--soft); letter-spacing: 0.06em; }
+.verse { margin: 2.4rem auto 0; padding-top: 2rem; max-width: 19rem; border-top: 1px solid var(--line); font-family: "Gowun Batang", serif; font-size: 0.92rem; line-height: 1.95; color: var(--ink); }
+.verse cite { display: block; margin-top: 0.6rem; font-family: "Gowun Dodum", sans-serif; font-size: 0.76rem; font-style: normal; letter-spacing: 0.12em; color: var(--soft); }
+html[lang="en"] .greeting-en { display: none; }
 .greeting-en { margin-top: 1.9rem; font-size: 0.84rem; line-height: 1.9; color: var(--soft); font-style: italic; }
 .hosts .en { margin-top: 0.1rem; }
 .parent .en, .main-person .en { margin-top: 0.15rem; font-size: 0.7rem; }
