@@ -114,8 +114,9 @@ main {
   color: var(--soft);
   font-size: 0.85rem;
 }
-.hosts p { line-height: 2.2; }
+.hosts p { line-height: 1.7; margin-top: 0.55rem; }
 .hosts b { font-weight: 400; }
+.hosts .nb { white-space: nowrap; }
 .hosts i { font-style: normal; font-size: 0.82rem; color: var(--soft); margin: 0 0.25rem; }
 .invite-photo { margin: 3.2rem -1.6rem 0; }
 .invite-photo img { width: 100%; }
