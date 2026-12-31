@@ -327,9 +327,6 @@ html[lang="en"] .greeting-en { display: none; }
 .foot { padding: 2.6rem 1.4rem 2.4rem; text-align: center; }
 .foot-names { font-family: "Gowun Batang", serif; font-size: 1rem; }
 .share { display: flex; justify-content: center; gap: 0.5rem; margin-top: 1.3rem; }
-.path { margin-top: 2.2rem; font-size: 0.86rem; }
-.path a { color: var(--soft); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 0.15rem; }
-.path a:hover { color: var(--ink); border-color: var(--faint); }
 .made { margin-top: 0.9rem; font-size: 0.72rem; color: var(--faint); }
 
 /* 영어 전용 주소: 영어로 바뀌기 전의 한국어가 잠깐 보이지 않게 */

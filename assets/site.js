@@ -59,7 +59,6 @@
     ['.foot-names', 'Sehee Jung <span class="heart">♥</span> Sheryl Lindsay Jones<span class="en">정세희 · 셰릴 린지 존스</span>'],
     ['#share', 'Share this invitation'],
     ['.share .copy', 'Copy link'],
-    ['.path a', 'Sehee Jung, a road of learning <span aria-hidden="true">→</span>'],
     ['.made', 'Made by the groom, Sehee Jung, with AI.']
   ];
   var TEXT = {
