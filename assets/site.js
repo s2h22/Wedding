@@ -16,6 +16,8 @@
     ['.greeting-en', ''],
     ['.verse p', 'We can make our plans,<br>but the Lord determines our steps.'],
     ['.verse cite', 'Proverbs 16:9'],
+    ['.verse p', 'What therefore God has joined together,<br>let not man separate.', 1],
+    ['.verse cite', 'Mark 10:9', 1],
     ['.hosts-label', 'Parents'],
     ['.hosts p', '<b>Sehee</b> <i>son of</i> <b>Sangkyu Jung · Boksoon Lee</b>', 0],
     ['.hosts p', '<b>Lindsay</b> <i>daughter of</i> <b>Jerry Franklin Jones Jr. · Connie Kay Jones</b>', 1],
