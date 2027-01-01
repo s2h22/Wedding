@@ -361,7 +361,7 @@
             content: {
               title: TEXT[lang].title,
               description: TEXT[lang].share,
-              imageUrl: SITE + 'assets/og.jpg?v=5',
+              imageUrl: SITE + 'assets/og.jpg?v=6',
               imageWidth: 1200,
               imageHeight: 630,
               link: { mobileWebUrl: url, webUrl: url }
