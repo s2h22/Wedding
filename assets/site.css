@@ -1,14 +1,14 @@
 /* 웨딩 초대장. 폰 배치가 기본이고, PC 배치는 맨 아래 min-width 블록에만 둔다. */
 
 :root {
-  --ink: #3d3a37;
-  --soft: #8b847e;
-  --faint: #b9b2ab;
+  --ink: #262321;
+  --soft: #5c5650;
+  --faint: #8c857e;
   --line: #e9e3dd;
   --blush: #f5ede7;
   --rose: #e8a598;
   --leaf: #a8b79a;
-  --btn: #4b4845;
+  --btn: #3a3735;
   --paper: #fff;
   --col: 30rem;
 }
@@ -212,7 +212,7 @@ main {
 .btn.ghost:hover { background: var(--btn); color: #fff; border-color: var(--btn); }
 .ways { margin-top: 1.7rem; text-align: left; font-size: 0.93rem; }
 .ways dt { margin-top: 1rem; font-weight: 700; font-size: 0.9rem; }
-.ways dd { color: #5d5853; }
+.ways dd { color: #46413d; }
 
 /* 영문 표기 */
 .en { display: block; font-family: "Gowun Dodum", sans-serif; font-size: 0.76rem; line-height: 1.5; color: var(--soft); letter-spacing: 0.02em; }
@@ -280,7 +280,7 @@ html[lang="en"] .greeting-en { display: none; }
   padding: 0.05rem 1.1rem;
   border-radius: 1rem;
   background: #e9ddd3;
-  color: #7a716a;
+  color: #57504a;
   font-size: 0.8rem;
 }
 .parent { margin-top: 0.7rem; font-size: 0.98rem; line-height: 1.5; }
