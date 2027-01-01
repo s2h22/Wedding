@@ -74,7 +74,7 @@
     en: {
       title: 'Sehee ♥ Lindsay are getting married',
       dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
-      share: 'Saturday, April 10, 2027, 12:00 PM, Yuseong Convention Wedding Hall, Daejeon',
+      share: 'Saturday, April 10, 2027, 12:00 PM. Yuseong Convention Wedding Hall (Grand Hall, 3F), Daejeon',
       open: 'View invitation', copied: 'Copied', failed: 'Could not copy', link: 'Link copied',
       button: '한국어'
     }
