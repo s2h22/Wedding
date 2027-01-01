@@ -296,8 +296,6 @@ html[lang="en"] .greeting-en { display: none; }
   list-style: none;
 }
 .account summary::-webkit-details-marker { display: none; }
-.account summary::after { content: "＋"; margin-left: 0.5rem; color: var(--soft); font-size: 0.8rem; }
-.account details[open] summary::after { content: "－"; }
 .account li {
   display: flex;
   justify-content: space-between;
