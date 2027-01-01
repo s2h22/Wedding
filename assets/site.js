@@ -22,7 +22,7 @@
     ['.hosts p', '<b>Lindsay</b> <i>daughter of</i> <b>Jerry Franklin Jones Jr. · Connie Kay Jones</b>', 1],
     ['.date-sub', 'Saturday, April 10, 2027, 12:00 PM'],
     ['.map-open', '<b>N</b> Open in Naver Map <span aria-hidden="true">↗</span>'],
-    ['.venue', 'Yuseong Convention Wedding Hall'],
+    ['.venue', 'Yuseong Convention<br>Wedding Hall'],
     ['.hall', 'Grand Hall, 3rd floor'],
     ['.addr', '77 Oncheonbuk-ro, Yuseong-gu, Daejeon<span class="en">대전광역시 유성구 온천북로 77</span>'],
     ['.link-btn', 'Copy address'],
