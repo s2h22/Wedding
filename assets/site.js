@@ -261,6 +261,12 @@
     });
   }
 
+  // 계좌 목록은 항상 펼쳐 둔다 (제목을 눌러도 접히지 않음)
+  [].forEach.call(document.querySelectorAll('.account summary'), function (el) {
+    el.tabIndex = -1;
+    el.addEventListener('click', function (e) { e.preventDefault(); });
+  });
+
   // 꽃잎
   var petals = document.querySelector('.petals');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
