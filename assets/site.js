@@ -13,7 +13,6 @@
     ['.invite .ko-title', 'We are getting married'],
     ['.greeting', 'Raised an ocean apart<br>and speaking different languages,<br>we learned the same word: love.', 0],
     ['.greeting', 'Now we will walk the same road<br>as husband and wife.<br>We would be honored to have you with us<br>as we take our first step together.', 1],
-    ['.greeting-en', ''],
     ['.verse p', 'We can make our plans,<br>but the Lord determines our steps.'],
     ['.verse cite', 'Proverbs 16:9'],
     ['.verse p', 'What therefore God has joined together,<br>let not man separate.', 1],
