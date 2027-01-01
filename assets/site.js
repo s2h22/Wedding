@@ -5,11 +5,11 @@
 
   // 영어 문구: [선택자, 영어 내용, (같은 선택자 중 몇 번째)]
   var EN = [
-    ['.cover-when time', 'Saturday, April 10, 2027'],
+    ['.cover-when time', 'Saturday, April 10, 2027, 12:00 PM'],
     ['.couple .who:first-child', '<small>Groom</small>Sehee Jung'],
     ['.couple .who:last-child', '<small>Bride</small>Sheryl Lindsay Jones'],
     ['.cover-en', '정세희 · 셰릴 린지 존스'],
-    ['.cover-where', 'Yuseong Convention Wedding Hall, Grand Hall'],
+    ['.cover-where', 'Yuseong Convention Wedding Hall, Grand Hall (3F)'],
     ['.invite .ko-title', 'We are getting married'],
     ['.greeting', 'Raised an ocean apart<br>and speaking different languages,<br>we learned the same word: love.', 0],
     ['.greeting', 'Now we will walk the same road<br>as husband and wife.<br>We would be honored to have you with us<br>as we take our first step together.', 1],
@@ -21,10 +21,10 @@
     ['.hosts-label', 'Parents'],
     ['.hosts p', '<b>Sehee</b> <i>son of</i> <b>Sangkyu Jung · Boksoon Lee</b>', 0],
     ['.hosts p', '<b>Lindsay</b> <i>daughter of</i> <b>Jerry Franklin Jones Jr. · Connie Kay Jones</b>', 1],
-    ['.date-sub', 'Saturday, April 10, 2027'],
+    ['.date-sub', 'Saturday, April 10, 2027, 12:00 PM'],
     ['.map-open', '<b>N</b> Open in Naver Map <span aria-hidden="true">↗</span>'],
     ['.venue', 'Yuseong Convention Wedding Hall'],
-    ['.hall', 'Grand Hall'],
+    ['.hall', 'Grand Hall, 3rd floor'],
     ['.addr', '77 Oncheonbuk-ro, Yuseong-gu, Daejeon<span class="en">대전광역시 유성구 온천북로 77</span>'],
     ['.link-btn', 'Copy address'],
     ['.nav-row .btn', 'Naver Map', 0],
@@ -67,14 +67,14 @@
     ko: {
       title: '정세희 ♥ 린지 결혼합니다',
       dow: ['일', '월', '화', '수', '목', '금', '토'],
-      share: '2027년 4월 10일 토요일, 유성컨벤션웨딩홀 그랜드홀',
+      share: '2027년 4월 10일 토요일 낮 12시, 유성컨벤션웨딩홀 3층 그랜드홀',
       open: '청첩장 보기', copied: '복사했습니다', failed: '복사하지 못했습니다', link: '링크를 복사했습니다',
       button: 'English'
     },
     en: {
       title: 'Sehee ♥ Lindsay are getting married',
       dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
-      share: 'Saturday, April 10, 2027, Yuseong Convention Wedding Hall, Daejeon',
+      share: 'Saturday, April 10, 2027, 12:00 PM, Yuseong Convention Wedding Hall, Daejeon',
       open: 'View invitation', copied: 'Copied', failed: 'Could not copy', link: 'Link copied',
       button: '한국어'
     }
