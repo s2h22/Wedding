@@ -205,6 +205,69 @@
     document.head.appendChild(tag);
   }
 
+  // 배경 음악: 유튜브 플레이어로 작게 튼다. 브라우저는 소리 나는 자동 재생을 막으므로
+  // 화면을 처음 건드릴 때 시작하고, 오른쪽 위 버튼으로 끄고 켠다
+  var musicBtn = document.querySelector('.music-btn');
+  if (musicBtn) {
+    var VOLUME = 12;            // 0~100
+    var player = null, ready = false, wantOn = true, started = false, fade = null;
+    var mark = function (on) {
+      musicBtn.classList.toggle('on', on);
+      musicBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    var play = function () {
+      if (!ready) return;
+      if (!started) {
+        started = true;
+        player.setVolume(0);
+        var v = 0;
+        clearInterval(fade);
+        fade = setInterval(function () {
+          v += 1;
+          player.setVolume(Math.min(v, VOLUME));
+          if (v >= VOLUME) clearInterval(fade);
+        }, 250);
+      }
+      player.playVideo();
+    };
+    window.onYouTubeIframeAPIReady = function () {
+      player = new YT.Player('bgm', {
+        width: 200, height: 200, videoId: musicBtn.dataset.video,
+        playerVars: { playsinline: 1, controls: 0, disablekb: 1, loop: 1, playlist: musicBtn.dataset.video, rel: 0 },
+        events: {
+          onReady: function () { ready = true; player.setVolume(VOLUME); musicBtn.hidden = false; },
+          onStateChange: function (e) {
+            if (e.data === 1) mark(true);
+            if (e.data === 2 || e.data === 0 || e.data === -1 || e.data === 5) mark(false);
+            if (e.data === 0) { player.seekTo(0); player.playVideo(); }
+          },
+          onError: function () { musicBtn.hidden = true; }
+        }
+      });
+    };
+    var api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    api.async = true;
+    document.head.appendChild(api);
+
+    musicBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      wantOn = !musicBtn.classList.contains('on');
+      if (wantOn) play(); else if (ready) player.pauseVideo();
+    });
+    var first = function (e) {
+      if (e.target.closest && e.target.closest('.music-btn')) return;
+      if (wantOn && ready && !started) play();
+      if (started) { document.removeEventListener('click', first); document.removeEventListener('touchend', first); }
+    };
+    document.addEventListener('click', first);
+    document.addEventListener('touchend', first);
+    document.addEventListener('visibilitychange', function () {
+      if (!ready || !started) return;
+      if (document.hidden) player.pauseVideo(); else if (wantOn) player.playVideo();
+    });
+  }
+
   // 꽃잎
   var petals = document.querySelector('.petals');
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
