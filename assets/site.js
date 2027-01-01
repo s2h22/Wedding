@@ -222,7 +222,9 @@
     };
     audio.addEventListener('play', mark);
     audio.addEventListener('pause', mark);
+    var pending = false;
     var play = function () {
+      if (pending) return;
       if (!started) {
         audio.volume = 0;
         var v = 0;
@@ -234,22 +236,25 @@
         }, 250);
       }
       var p = audio.play();
-      if (p && p.then) p.then(function () { started = true; }, function () { clearInterval(fade); });
-      else started = true;
+      if (p && p.then) {
+        pending = true;
+        p.then(function () { pending = false; started = true; }, function () { pending = false; clearInterval(fade); });
+      } else started = true;
     };
     musicBtn.addEventListener('click', function (e) {
       e.stopPropagation();
       wantOn = audio.paused;
       if (wantOn) play(); else audio.pause();
     });
+    // 열자마자 재생을 시도한다. 브라우저가 막으면(대부분의 휴대폰) 화면을 처음 건드리는 순간 시작한다
+    var EVENTS = ['pointerdown', 'touchstart', 'touchend', 'click', 'keydown'];
     var first = function (e) {
-      if (e.target.closest && e.target.closest('.music-btn')) return;
-      if (wantOn && !started) play();
-      document.removeEventListener('click', first);
-      document.removeEventListener('touchend', first);
+      if (e && e.target && e.target.closest && e.target.closest('.music-btn')) return;
+      if (started || !wantOn) { EVENTS.forEach(function (n) { document.removeEventListener(n, first, true); }); return; }
+      play();
     };
-    document.addEventListener('click', first);
-    document.addEventListener('touchend', first);
+    EVENTS.forEach(function (n) { document.addEventListener(n, first, true); });
+    play();
     document.addEventListener('visibilitychange', function () {
       if (!started) return;
       if (document.hidden) audio.pause(); else if (wantOn) audio.play();
