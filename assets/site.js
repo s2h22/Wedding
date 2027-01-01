@@ -9,7 +9,7 @@
     ['.couple .who:first-child', '<small>Groom</small>Sehee Jung'],
     ['.couple .who:last-child', '<small>Bride</small>Sheryl Lindsay Jones'],
     ['.cover-en', '정세희 · 셰릴 린지 존스'],
-    ['.cover-where', 'Yuseong Convention Wedding Hall, Grand Hall (3F)'],
+    ['.cover-where', 'Yuseong Convention Wedding Hall<br>Grand Hall (3F)'],
     ['.invite .ko-title', 'We are getting married'],
     ['.greeting', 'Raised an ocean apart<br>and speaking different languages,<br>we learned the same word: love.', 0],
     ['.greeting', 'Now we will walk the same road<br>as husband and wife.<br>We would be honored to have you with us<br>as we take our first step together.', 1],
