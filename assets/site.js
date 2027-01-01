@@ -213,7 +213,7 @@
     var audio = new Audio();
     audio.preload = 'none';
     audio.loop = true;
-    audio.src = SITE + musicBtn.dataset.src;
+    audio.src = musicBtn.dataset.src;   // 페이지 기준 주소 (영어 주소에서는 ../assets/...)
     var wantOn = true, started = false, fade = null;
     var mark = function () {
       var on = !audio.paused;
