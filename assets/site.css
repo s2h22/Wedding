@@ -379,7 +379,6 @@ html[lang="en"] .hosts i { margin: 0 0.15rem; }
 .music-btn svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .music-btn.on .off { display: none; }
 .music-btn.on { color: var(--rose); border-color: var(--rose); }
-.bgm { position: fixed; left: -300px; bottom: 0; width: 200px; height: 200px; opacity: 0; pointer-events: none; }
 
 /* 알림 */
 .toast {
