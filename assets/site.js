@@ -68,14 +68,14 @@
       title: '정세희 ♥ 린지 결혼합니다',
       dow: ['일', '월', '화', '수', '목', '금', '토'],
       share: '2027년 4월 10일 토요일, 유성컨벤션웨딩홀 그랜드홀',
-      copied: '복사했습니다', failed: '복사하지 못했습니다', link: '링크를 복사했습니다',
+      open: '청첩장 보기', copied: '복사했습니다', failed: '복사하지 못했습니다', link: '링크를 복사했습니다',
       button: 'English'
     },
     en: {
       title: 'Sehee ♥ Lindsay are getting married',
       dow: ['S', 'M', 'T', 'W', 'T', 'F', 'S'],
       share: 'Saturday, April 10, 2027, Yuseong Convention Wedding Hall, Daejeon',
-      copied: 'Copied', failed: 'Could not copy', link: 'Link copied',
+      open: 'View invitation', copied: 'Copied', failed: 'Could not copy', link: 'Link copied',
       button: '한국어'
     }
   };
@@ -331,12 +331,53 @@
   });
 
   // 공유
+  // 공유: 카카오톡 공유 창(친구 선택)을 띄운다. 카카오 SDK를 못 쓰면 휴대폰 공유 창, 그것도 없으면 링크 복사.
+  // 영어 화면은 카카오톡이 없는 하객이 많으므로 휴대폰 공유 창을 먼저 쓴다
   var share = document.getElementById('share');
   if (share) {
+    var kakaoReady = false;
+    if (share.dataset.kakaoKey) {
+      var sdk = document.createElement('script');
+      sdk.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js';
+      sdk.integrity = 'sha384-v6JKY3z4FUkWq21oZDHZe74YvuPk/WUrVLrDHTBojHXClOSa3iXy7sCXPY1jkFbj';
+      sdk.crossOrigin = 'anonymous';
+      sdk.async = true;
+      sdk.onload = function () {
+        try {
+          if (!Kakao.isInitialized()) Kakao.init(share.dataset.kakaoKey);
+          kakaoReady = Kakao.isInitialized();
+        } catch (e) {}
+      };
+      document.head.appendChild(sdk);
+    }
     share.addEventListener('click', function () {
-      var data = { title: TEXT[lang].title, text: TEXT[lang].share, url: SITE + (lang === 'en' ? 'en/' : '') };
-      if (navigator.share) navigator.share(data).catch(function () {});
-      else copyText(data.url).then(function () { say(TEXT[lang].link); });
+      var url = SITE + (lang === 'en' ? 'en/' : '');
+      var data = { title: TEXT[lang].title, text: TEXT[lang].share, url: url };
+      var byKakao = function () {
+        if (!kakaoReady) return false;
+        try {
+          Kakao.Share.sendDefault({
+            objectType: 'feed',
+            content: {
+              title: TEXT[lang].title,
+              description: TEXT[lang].share,
+              imageUrl: SITE + 'assets/og.jpg?v=5',
+              imageWidth: 1200,
+              imageHeight: 630,
+              link: { mobileWebUrl: url, webUrl: url }
+            },
+            buttons: [{ title: TEXT[lang].open, link: { mobileWebUrl: url, webUrl: url } }]
+          });
+          return true;
+        } catch (e) { return false; }
+      };
+      var bySheet = function () {
+        if (!navigator.share) return false;
+        navigator.share(data).catch(function () {});
+        return true;
+      };
+      var done = lang === 'en' ? (bySheet() || byKakao()) : (byKakao() || bySheet());
+      if (!done) copyText(url).then(function () { say(TEXT[lang].link); });
     });
   }
 
